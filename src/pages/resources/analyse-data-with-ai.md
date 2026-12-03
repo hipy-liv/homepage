@@ -79,7 +79,7 @@ That also means a lot of clicking. For this activity, let Copilot get on with th
 
 First things first: let's get some data into your Codespace and find out what's actually in it. You won't write a single line of code. You'll just describe what you want and let the agent do the work.
 
-<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">Asking questions that work</span></summary><p>An AI agent gives you its best answers when you tell it what you want to <em>understand</em>, not just what to run. A few principles go a long way:</p><ul><li><strong>Be clear.</strong> Name the exact file and the columns you mean, such as <code>data.csv</code> or the <code>body_mass_g</code> column.</li><li><strong>Say what you want to find out.</strong> "Does body mass differ between species?" gets you much further than "analyse this data".</li><li><strong>Use expert terminology.</strong> Terms like <em>t-test</em>, <em>linear model</em>, <em>correlation</em> or <em>cluster</em> point the AI straight at the technique you want. You don't need to understand the maths; if you don't know the term, describe your question and ask which method fits.</li><li><strong>Ask for explanations.</strong> Ask what the result means in plain English, and why that method was chosen.</li><li><strong>Ask it to check its own work.</strong> "How would you know if this is wrong?" or "what assumptions does this method make?"</li><li><strong>Go one step at a time.</strong> Read each reply before writing the next prompt, and ask again if something's unclear. That isn't failing; it's how this is meant to work.</li></ul></details>
+<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">Asking questions that work</span></summary><p>An AI agent gives you its best answers when you tell it what you want to <em>understand</em>, not just what to run. A few principles go a long way:</p><ul><li><strong>Be clear.</strong> Name the exact file and the columns you mean, such as <code>data.csv</code> or the <code>radius_mean</code> column.</li><li><strong>Say what you want to find out.</strong> "Does cell radius differ between the two diagnosis groups?" gets you much further than "analyse this data".</li><li><strong>Use expert terminology.</strong> Terms like <em>t-test</em>, <em>linear model</em>, <em>correlation</em> or <em>cluster</em> point the AI straight at the technique you want. You don't need to understand the maths; if you don't know the term, describe your question and ask which method fits.</li><li><strong>Ask for explanations.</strong> Ask what the result means in plain English, and why that method was chosen.</li><li><strong>Ask it to check its own work.</strong> "How would you know if this is wrong?" or "what assumptions does this method make?"</li><li><strong>Go one step at a time.</strong> Read each reply before writing the next prompt, and ask again if something's unclear. That isn't failing; it's how this is meant to work.</li></ul></details>
 
 ### Choose a file
 
@@ -87,25 +87,35 @@ Got a dataset in mind? It can be an Excel spreadsheet (`.xlsx`) or a **CSV** fil
 
 <details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">What are CSV and Excel files?</span></summary><p>An <strong>Excel</strong> file (usually <code>.xlsx</code>) is a spreadsheet: rows and columns, plus formatting, formulas and often several sheets. A <strong>CSV</strong> (comma-separated values) file is a plain text table with the same rows and columns, but no formatting, no formulas and only one sheet. Either one works for this activity.</p><p>In both cases, each <strong>row</strong> is one record: one person, place or measurement. Each <strong>column</strong> is one <strong>variable</strong> you've measured, such as age, species or price. The values can be numbers, text (called <strong>categories</strong>) or dates.</p></details>
 
-Already got your data? Keep it as an Excel file, or open it in Excel or Google Sheets and use **File → Save as** (or **Download**) to save a **CSV** copy. No data of your own? No problem. Grab this little practice dataset instead:
+Already got your data? Keep it as an Excel file, or open it in Excel or Google Sheets and use **File → Save as** (or **Download**) to save a **CSV** copy. No data of your own? No problem. Use this practice dataset instead:
 
-- [Palmer Penguins CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv): measurements of penguins from three islands. It's a firm favourite for learning, and it loads in a moment.
+- [Breast Cancer Wisconsin (Diagnostic)](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic): measurements taken from images of 569 breast lumps, each one recorded as malignant or benign. It's a public, anonymised research dataset, and a long-standing favourite for learning to classify things.
 
-Open the link, then save the file to your computer with **File → Save as** (or right-click and choose **Save link as**).
+To get the practice dataset onto your computer:
 
-<details class="resource-callout caution"><summary><span class="callout-label">Warning or troubleshooting</span><span class="callout-title">Keep your data safe</span></summary><p>Only upload data you're allowed to use. Leave out anything confidential or identifying, such as names, addresses, medical records or private client data. Not sure? Use the sample dataset instead, or delete the sensitive columns first. And never paste passwords or API keys into the chat.</p></details>
+1. Open the [dataset page](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic) and select **Download**, near the bottom of the page under **Dataset Files**. You'll get a **zip file**.
+2. Find it in your **Downloads** folder and unzip it: double-click it on a Mac, or right-click and choose **Extract All** on Windows.
+3. Open the unzipped folder. Inside are two files:
+   - `wdbc.data` is the data, in CSV format. This is the one you want.
+   - `wdbc.names` is a plain text description of the dataset. Interesting to skim, but don't upload it.
+
+The file is called `.data` rather than `.csv`, which is just an old naming habit. The contents are ordinary comma-separated values, so there's nothing to convert.
+
+<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">This file has no column headings</span></summary><p>Most CSVs start with a row naming each column. This one doesn't: the first row is already data. That's common in older datasets and easy to sort out. Column 1 is an ID number and column 2 is the diagnosis (<code>M</code> for malignant, <code>B</code> for benign). The other 30 columns are ten measurements of the cell nuclei — radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry and fractal dimension — each given as a mean, a standard error and a "worst" value, in that order. The line about headings in the prompt below tells Copilot this, so it can label the columns for you.</p></details>
+
+<details class="resource-callout caution"><summary><span class="callout-label">Warning or troubleshooting</span><span class="callout-title">Keep your data safe</span></summary><p>Only upload data you're allowed to use. Leave out anything confidential or identifying, such as names, addresses, medical records or private client data. The practice dataset is fine because it's published and anonymised; a patient's records from your own work are not. Not sure? Use the sample dataset instead, or delete the sensitive columns first. And never paste passwords or API keys into the chat.</p></details>
 
 ### Add the file to your Codespace
 
-Now pop the file into your Codespace:
+1. Go back to your Codespace and open the **Explorer**: the files icon at the very top of the left sidebar.
+2. Drag `wdbc.data` (or your own spreadsheet) from your computer and drop it onto the list of files in that panel. If dragging doesn't work, right-click in the panel, choose **Upload**, and pick the file from the dialog instead.
+3. Right-click the file in the panel and choose **Rename**, type `data.csv`, and press Enter (or `data.xlsx` if you're using an Excel spreadsheet). The ending matters: it's how Copilot and pandas know what kind of file they're dealing with.
 
-1. Open the **Explorer** panel in your Codespace (the files icon at the top of the left sidebar).
-2. Drag your file onto the list of files, or right-click in the panel and choose **Upload**.
-3. Right-click the file, choose **Rename**, and give it a simple name: `data.csv`, or `data.xlsx` if it's an Excel spreadsheet.
+You should now see `data.csv` at the top level of the Explorer, in the same list as the rest of your repository's files. If it ended up inside a folder by mistake, drag it back out. Every prompt from here on assumes the file sits next to your project files, not buried in a subfolder.
 
 ### Ask Copilot to read it
 
-Open Copilot Chat and paste this in:
+Open Copilot Chat and paste this in. It's a long prompt on purpose: the more the agent knows about the file up front, the less it has to guess about headings and columns.
 
 ```text
 There is a data file called data.csv in this workspace. Install any packages you need, then read the file and tell me, in plain English:
@@ -114,10 +124,18 @@ There is a data file called data.csv in this workspace. Install any packages you
 - any missing values or anything that looks odd
 - three interesting questions I could ask of this data
 
+The file has no header row. Column 1 is an ID number, column 2 is the diagnosis (M = malignant, B = benign), and the remaining 30 are the ten cell measurements, each given as a mean, a standard error and a worst value. Give the columns sensible names as you read it.
+
 Do not run any analysis yet.
 ```
 
-If you uploaded an Excel file, write `data.xlsx` in place of `data.csv`.
+If you uploaded an Excel file, write `data.xlsx` in place of `data.csv`, and delete the line about headings. If you're using your own CSV, tell it what your columns mean instead.
+
+Copilot will probably install a package or two first, which can take a minute, then run a short script and write up what it found. Let it finish before you add anything else.
+
+<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">What a good answer looks like</span></summary><p>Check the reply against these facts, which come from the dataset itself. If Copilot says something different, it has read the file wrongly, so ask it to check how the file was loaded.</p><ul><li><strong>569 rows</strong> and <strong>32 columns</strong>, counting the ID and the diagnosis.</li><li><strong>No missing values</strong> anywhere.</li><li><strong>357 benign</strong> and <strong>212 malignant</strong> lumps.</li><li>The "worst" version of each measurement is always larger than its mean — that's how it was calculated, not a sign of a mistake.</li></ul></details>
+
+<details class="resource-callout caution"><summary><span class="callout-label">Warning or troubleshooting</span><span class="callout-title">"I can't find data.csv"</span></summary><p>Nine times out of ten it's the file name or the folder. Check that it's spelled exactly <code>data.csv</code>, in lower case, and that it's at the top level of the Explorer rather than inside a folder. Then ask Copilot: "List the files in this workspace and show me the exact name of the data file." If it still can't see it, upload the file again and watch where it lands.</p></details>
 
 Have a read of what comes back before you move on. If a column or a word doesn't make sense, just ask:
 
@@ -134,18 +152,21 @@ pip install pandas matplotlib streamlit openpyxl
 ```python
 import pandas as pd
 
-df = pd.read_csv('data.csv')     # or pd.read_excel('data.xlsx')
+df = pd.read_csv('data.csv', header=None)  # header=None: this file has no column names
+# df = pd.read_excel('data.xlsx')          # use this line instead for an Excel file
 print(df.shape)      # how many rows and columns
 print(df.head())     # the first few rows
 print(df.describe()) # a summary of the numbers
 ```
+
+<p>Without column names, the practice file's columns come out numbered <code>0</code> to <code>31</code>. <code>wdbc.names</code> tells you which is which, or you can pass a list of names to pandas once you've read it.</p>
 </details>
 
 ## 3. Explore your data with charts
 
 Charts are the fastest way to get a feel for a dataset. Ask Copilot to build them, and to tell you what they mean.
 
-<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">Which chart should I use?</span></summary><p>The chart you want depends on the question you're asking:</p><ul><li>A <strong>histogram</strong> shows how one number is spread out, such as heights or prices.</li><li>A <strong>bar chart</strong> compares categories, such as the count of each species or sales per region.</li><li>A <strong>line chart</strong> shows how something changes over time.</li><li>A <strong>scatter plot</strong> shows whether two numbers move together.</li><li>A <strong>box plot</strong> compares the spread of one number across different groups.</li></ul><p>Don't feel you have to memorise any of this. Just ask Copilot: "Which chart would suit this column, and why?"</p></details>
+<details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">Which chart should I use?</span></summary><p>The chart you want depends on the question you're asking:</p><ul><li>A <strong>histogram</strong> shows how one number is spread out, such as heights or prices.</li><li>A <strong>bar chart</strong> compares categories, such as how many of the lumps were malignant and how many benign.</li><li>A <strong>line chart</strong> shows how something changes over time.</li><li>A <strong>scatter plot</strong> shows whether two numbers move together.</li><li>A <strong>box plot</strong> compares the spread of one number across different groups.</li></ul><p>Don't feel you have to memorise any of this. Just ask Copilot: "Which chart would suit this column, and why?"</p></details>
 
 Try prompts like these, swapping in your own column names:
 
@@ -176,6 +197,8 @@ If you were checking this chart for mistakes, what would you look at first?
 ## 4. Analyse your data
 
 Charts are lovely, but let's go a bit deeper. Start with some simple summaries, then let the AI stretch its legs on something more ambitious, including building a small model of its own.
+
+With the practice dataset, a few questions work particularly well: compare `radius_mean` between the malignant and benign groups; predict `diagnosis` from the measurements, which is a category rather than a number, so it calls for logistic regression; or group the rows by their measurements and see whether the clusters find the same split as the diagnosis does. Swap in your own columns wherever a prompt has a placeholder, or just ask Copilot which ones suit the question you have in mind.
 
 <details class="resource-callout information"><summary><span class="callout-label">Useful background</span><span class="callout-title">What the numbers mean</span></summary><p><strong>Summary statistics</strong> describe a column with a few numbers: the <strong>mean</strong> (average), the <strong>median</strong> (the middle value) and the <strong>spread</strong> (how far the values sit from the middle). A <strong>correlation</strong> measures whether two numbers tend to move together. Remember: <strong>a relationship is not proof of cause</strong>. Ice cream sales and sunburn rise together, but ice cream doesn't cause sunburn. Whenever the AI hands you a number, ask it to explain.</p></details>
 
